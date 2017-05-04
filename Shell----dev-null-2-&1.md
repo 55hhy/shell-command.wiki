@@ -140,8 +140,8 @@ Linux在执行shell命令之前，就会确定好所有的输入输出位置，�
 </tr>
 </tbody>
 </table>
-### 4.4 ls a.txt b.txt >out 2>out
+### 4.5 ls a.txt b.txt >out 2>out
 这种写法，标准输出和错误输出会抢占out文件的管道，所以可能会导致输出内容出现丢失、覆盖等情况。而且由于out文件被打开了两次，两个文件描述符会抢占性的往文件中输出内容，所以整体IO效率不如>/dev/null 2>&1来得高。
-### 4.5 nohup结合
+### 4.6 nohup结合
 我们经常用nohup command & 命令形式来启动一些后台程序，比如一些java服务：`#nohup java -jar xxxx.jar &`
 为了不让一些执行信息输出到控制台（前台），会加上刚才提到的>/dev/null 2>&1命令来丢弃所有的输出：`#nohup java -jar xxxx.jar >/dev/null 2>&1 &`
